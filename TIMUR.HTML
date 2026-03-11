@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХОШ ИІСТЕР КАТАЛОГЫ | Таз майлар</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #7b3fe4;
+            --primary-dark: #5a2db2;
+            --secondary: #ff6b8b;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --success: #28a745;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: #333;
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Мобильді дизайн үшін базалық стильдер */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 12px;
+            }
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: #ffd166;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: #ffd166;
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffc145;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Планшет және ПК үшін */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .header-actions {
+                justify-content: flex-end;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 30px 0;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            width: 100%;
+        }
+        
+        .hero-text h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .hero-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f0f7ff;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .feature i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .hero-image-placeholder {
+            background: linear-gradient(135deg, #7b3fe4, #ff6b8b);
+            height: 250px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Планшет және ПК үшін */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+                text-align: left;
+                gap: 40px;
+            }
+            
+            .hero-text, .hero-image {
+                flex: 1;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-image-placeholder {
+                height: 300px;
+            }
+        }
+        
+        /* Price Banner */
+        .price-banner {
+            background: linear-gradient(90deg, #ff6b8b, #7b3fe4);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(123, 63, 228, 0.3);
+        }
+        
+        .price-banner-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .price-banner h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .price-banner p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .special-price {
+            background-color: white;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 2px 5px;
+        }
+        
+        .price-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        /* Планшет және ПК үшін */
+        @media (min-width: 768px) {
+            .price-banner-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .price-banner h3 {
+                font-size: 1.3rem;
+                margin-bottom: 0;
+            }
+            
+            .special-price {
+                font-size: 1rem;
+                padding: 6px 15px;
+            }
+        }
+        
+        /* Filters */
+        .filters {
+            padding: 25px 0 15px;
+        }
+        
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background-color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Catalog Grid */
+        .catalog {
+            padding: 15px 0 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .perfumes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .perfume-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .perfume-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fb, #e3e6f0);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .perfume-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .perfume-brand {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        .perfume-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 5px 0;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        
+        .card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .perfume-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        
+        .perfume-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tag {
+            background-color: #f0f7ff;
+            color: var(--primary);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .feature-tag.luxury {
+            background-color: #fff0f7;
+            color: #ff6b8b;
+        }
+        
+        .feature-tag.unisex {
+            background-color: #f0fff4;
+            color: #28a745;
+        }
+        
+        .feature-tag.special-price {
+            background-color: #fff9e6;
+            color: #e6a800;
+            border: 1px dashed #e6a800;
+        }
+        
+        .card-footer {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .perfume-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .btn-order {
+            background-color: var(--primary);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .btn-order:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Телефондар үшін каталог */
+        @media (max-width: 600px) {
+            .perfumes-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .perfume-card {
+                max-width: 100%;
+            }
+        }
+        
+        /* Order Section */
+        .order-section {
+            background-color: white;
+            padding: 30px 0;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .order-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .order-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .order-step {
+            padding: 18px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            flex: 1;
+        }
+        
+        .step-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .whatsapp-contact {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-contact:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Планшет және ПК үшін */
+        @media (min-width: 768px) {
+            .order-steps {
+                flex-direction: row;
+                gap: 20px;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffd166;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a, .footer-links span {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+        
+        /* Планшет және ПК үшін */
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 30px;
+            }
+            
+            .footer-section {
+                flex: 1;
+            }
+        }
+        
+        /* Modal for ordering */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .close-modal {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.1);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Мобильді түймелер үшін */
+        @media (max-width: 480px) {
+            .btn {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .whatsapp-contact {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+        }
+        
+        /* Қосымша жақсартулар */
+        .no-scroll {
+            overflow: hidden;
+        }
+        
+        /* Тачскриндар үшін жақсарту */
+        @media (hover: none) {
+            .perfume-card:hover {
+                transform: none;
+            }
+            
+            .btn:hover, .btn-order:hover, .btn-submit:hover {
+                transform: none;
+            }
+        }
+        
+        /* Жоғары ажыратымдылықты экрандар үшін */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ХОШ ИІСТЕР КАТАЛОГЫ</h1>
+                        <p>💎 ТАЗА МАЙ | 🚫 Спирт жоқ | ⏳ 3–4 күн | 💰 Арзан баға</p>
+                        <div class="highlight">
+                            <i class="fas fa-fire"></i>
+                            <span>Арзан бағамен — саны шектеулі!</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="https://wa.me/87027264429" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <button class="btn btn-primary" id="viewCatalog">
+                        <i class="fas fa-list"></i> Каталог
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Сезімдік ароматтар әлеміне саяхат</h2>
+                    <p>Біздің каталогта сізге ұнайтын ароматты таба аласыз. Барлық иістер таза май негізінде дайындалады, спирт құрамында болмайды. Әрбір иіс 3-4 күнге дейін сақталады және бағасы өте қол жетімді.</p>
+                    
+                    <div class="hero-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Таз май негізінде</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wind"></i>
+                            <span>3-4 күн стоймисы</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tags"></i>
+                            <span>Арзан баға</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Жеткізу бар</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-placeholder">
+                        <div style="text-align: center; padding: 20px;">
+                            <i class="fas fa-spray-can-sparkles" style="font-size: 3.5rem; margin-bottom: 15px;"></i>
+                            <p>Ароматтар әлемі</p>
+                            <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.9;">Таз май негізіндегі ароматтар</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Banner -->
+    <section class="price-banner">
+        <div class="container">
+            <div class="price-banner-content">
+                <div>
+                    <h3>🎉 ЕРЕКШЕ БАҒАЛАР!</h3>
+                    <p>Барлық ароматтар 4500 тг! Тек ерекше жағдайлар:</p>
+                </div>
+                <div class="price-tags">
+                    <div class="special-price">MOLECULE: 6000 тг</div>
+                    <div class="special-price">BAL D'AFRIQUE: 5500 тг</div>
+                    <div class="special-price">FLEUR NARCOTIQUE: 5500 тг</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">Барлығы</button>
+                <button class="filter-btn" data-filter="women">Әйелдерге</button>
+                <button class="filter-btn" data-filter="men">Ерлерге</button>
+                <button class="filter-btn" data-filter="unisex">Унисекс</button>
+                <button class="filter-btn" data-filter="luxury">Люкс</button>
+                <button class="filter-btn" data-filter="fresh">Жаңа</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Ароматтар каталогы</h2>
+            
+            <div class="perfumes-grid" id="perfumesGrid">
+                <!-- Perfume cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section">
+        <div class="container">
+            <div class="order-container">
+                <h2 class="order-title">Тапсырыс беру</h2>
+                <p>Тапсырыс беру үшін төмендегі нөмірге WhatsApp арқылы жазыңыз немесе қажетті ароматты таңдап, түймені басыңыз.</p>
+                
+                <div class="order-steps">
+                    <div class="order-step">
+                        <div class="step-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <div class="step-title">1. Ароматты таңдаңыз</div>
+                        <p>Каталогтан өзіңізге ұнаған ароматты таңдаңыз</p>
+                    </div>
+                    
+                    <div class="order-step">
+                        <div class="step-icon">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <div class="step-title">2. Хабарласыңыз</div>
+                        <p>WhatsApp арқылы аромат атауы мен мл жазып жіберіңіз</p>
+                    </div>
+                    
+                    <div class="order-step">
+                        <div class="step-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="step-title">3. Жеткізу</div>
+                        <p>Тапсырысыңыз қабылданып, жеткізіледі</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/87027264429" class="whatsapp-contact" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp: +7 702 726 44 29
+                </a>
+                
+                <p style="margin-top: 20px; color: var(--gray); font-size: 0.9rem;">📩 Direct-ке жазыңыз: Атауы + мл</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ХОШ ИІСТЕР КАТАЛОГЫ</h3>
+                    <p style="color: #ddd; line-height: 1.5;">Сізге ұнайтын ароматты таба алатын жер. Барлық иістер таза май негізінде, спиртсіз.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Байланыс</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> <span>+7 702 726 44 29</span></li>
+                        <li><i class="fab fa-whatsapp"></i> <span>WhatsApp арқылы</span></li>
+                        <li><i class="fas fa-clock"></i> <span>10:00 - 20:00</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Артықшылықтар</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-check"></i> <span>Таз май негізінде</span></li>
+                        <li><i class="fas fa-check"></i> <span>Спирт жоқ</span></li>
+                        <li><i class="fas fa-check"></i> <span>3-4 күн стоймисы</span></li>
+                        <li><i class="fas fa-check"></i> <span>Арзан баға</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 ХОШ ИІСТЕР КАТАЛОГЫ. Барлық құқықтар қорғалған.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Тапсырыс беру</div>
+                <div class="close-modal" id="closeModal">&times;</div>
+            </div>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="perfumeName">Аромат атауы</label>
+                    <input type="text" id="perfumeName" class="form-control" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volume">Көлемі (мл)</label>
+                    <select id="volume" class="form-control">
+                        <option value="5ml">5 мл</option>
+                        <option value="10ml" selected>10 мл</option>
+                        <option value="15ml">15 мл</option>
+                        <option value="20ml">20 мл</option>
+                        <option value="30ml">30 мл</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Сіздің атыңыз</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Атыңызды енгізіңіз" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Телефон нөмірі</label>
+                    <input type="tel" id="phoneNumber" class="form-control" placeholder="+7 XXX XXX XX XX" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> WhatsApp арқылы жіберу
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Perfume data with updated prices
+        const perfumes = [
+            {
+                id: 1,
+                name: "BLACK OPIUM",
+                brand: "Yves Saint Laurent",
+                description: "Ваниль • Кофе. Өте тартымды, кешкі иіс. 3-4 күн сақталады.",
+                icon: "🌸",
+                category: ["women", "luxury"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 2,
+                name: "FLEUR NARCOTIQUE",
+                brand: "Ex Nihilo",
+                description: "Гүлді • Жемісті. Люкс аромат. Өте стойкий.",
+                icon: "🌺",
+                category: ["women", "luxury"],
+                price: "5 500 ₸",
+                specialPrice: true
+            },
+            {
+                id: 3,
+                name: "BAL D'AFRIQUE",
+                brand: "Byredo",
+                description: "Ағашты • Экзотикалық. Ерекше, стильді. Унисекс.",
+                icon: "🌍",
+                category: ["unisex", "luxury"],
+                price: "5 500 ₸",
+                specialPrice: true
+            },
+            {
+                id: 4,
+                name: "LACOSTE POUR FEMME",
+                brand: "Lacoste",
+                description: "Жұмсақ • Таза. Күнделікті қолдануға арналған.",
+                icon: "🌷",
+                category: ["women", "fresh"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 5,
+                name: "ANTONIO BANDERAS",
+                brand: "Antonio Banderas",
+                description: "Жылы • Классика. Ерлерге арналған.",
+                icon: "🕶",
+                category: ["men"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 6,
+                name: "VERSACE POUR HOMME",
+                brand: "Versace",
+                description: "Балғын • Сергітетін. Танымал ерлер иісі.",
+                icon: "💙",
+                category: ["men", "fresh"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 7,
+                name: "L'IMPERATRICE",
+                brand: "Dolce & Gabbana",
+                description: "Жемісті • Жеңіл. Жазға мінсіз аромат.",
+                icon: "👑",
+                category: ["women", "fresh"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 8,
+                name: "ECLAT D'ARPEGE",
+                brand: "Lanvin",
+                description: "Нәзік • Романтикалық. Жас қыздарға арналған.",
+                icon: "🌸",
+                category: ["women"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 9,
+                name: "LACOSTE WHITE",
+                brand: "Lacoste",
+                description: "Таза • Спорттық. Fresh стильге ие.",
+                icon: "🤍",
+                category: ["unisex", "fresh"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 10,
+                name: "ONE MILLION",
+                brand: "Paco Rabanne",
+                description: "Тәтті • Батыл. Өте стойкий иіс.",
+                icon: "💰",
+                category: ["men"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 11,
+                name: "ACQUA DI GIO",
+                brand: "Giorgio Armani",
+                description: "Теңіздей балғын. Классикалық иіс.",
+                icon: "🌊",
+                category: ["men", "fresh"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 12,
+                name: "MOLECULE",
+                brand: "Escentric Molecules",
+                description: "Терінің иісіне бейімделеді. Ерекше, заманға сай.",
+                icon: "🧬",
+                category: ["unisex"],
+                price: "6 000 ₸",
+                specialPrice: true
+            },
+            {
+                id: 13,
+                name: "CAROLINA HERRERA",
+                brand: "Carolina Herrera",
+                description: "Ваниль • Кофе. Кешкі аромат.",
+                icon: "👠",
+                category: ["women", "luxury"],
+                price: "4 500 ₸",
+                specialPrice: false
+            },
+            {
+                id: 14,
+                name: "MISS DIOR BLOOMING BOUQUET",
+                brand: "Dior",
+                description: "Өте нәзік • Гүлді. Сыйлыққа тамаша.",
+                icon: "💐",
+                category: ["women", "luxury"],
+                price: "4 500 ₸",
+                specialPrice: false
+            }
+        ];
+
+        // DOM elements
+        const perfumesGrid = document.getElementById('perfumesGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const orderModal = document.getElementById('orderModal');
+        const closeModal = document.getElementById('closeModal');
+        const orderForm = document.getElementById('orderForm');
+        const perfumeNameInput = document.getElementById('perfumeName');
+        const viewCatalogBtn = document.getElementById('viewCatalog');
+        const body = document.body;
+
+        // Initialize the catalog
+        function renderPerfumes(filter = 'all') {
+            perfumesGrid.innerHTML = '';
+            
+            const filteredPerfumes = filter === 'all' 
+                ? perfumes 
+                : perfumes.filter(perfume => perfume.category.includes(filter));
+            
+            if (filteredPerfumes.length === 0) {
+                perfumesGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <h3 style="margin-bottom: 10px;">Ароматтар табылмады</h3>
+                        <p>Таңдалған сүзгі бойынша ароматтар табылмады. Басқа сүзгіні таңдаңыз.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredPerfumes.forEach(perfume => {
+                const card = document.createElement('div');
+                card.className = 'perfume-card';
+                card.dataset.category = perfume.category.join(' ');
+                
+                // Determine feature tags
+                const featureTags = [];
+                if (perfume.category.includes('luxury')) {
+                    featureTags.push('<span class="feature-tag luxury">💎 Люкс</span>');
+                }
+                if (perfume.category.includes('unisex')) {
+                    featureTags.push('<span class="feature-tag unisex">🖤 Унисекс</span>');
+                }
+                if (perfume.category.includes('fresh')) {
+                    featureTags.push('<span class="feature-tag">⚪ Fresh</span>');
+                }
+                if (perfume.category.includes('women')) {
+                    featureTags.push('<span class="feature-tag">🌸 Әйелдерге</span>');
+                }
+                if (perfume.category.includes('men')) {
+                    featureTags.push('<span class="feature-tag">👔 Ерлерге</span>');
+                }
+                if (perfume.specialPrice) {
+                    featureTags.push('<span class="feature-tag special-price">💎 Ерекше баға</span>');
+                }
+                
+                // Price display
+                let priceDisplay = `<div class="perfume-price">${perfume.price}</div>`;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <div class="perfume-brand">${perfume.brand}</div>
+                            <div class="perfume-name">${perfume.name}</div>
+                        </div>
+                        <div class="perfume-icon">${perfume.icon}</div>
+                    </div>
+                    <div class="card-body">
+                        <p class="perfume-description">${perfume.description}</p>
+                        <div class="perfume-features">
+                            ${featureTags.join('')}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        ${priceDisplay}
+                        <button class="btn-order" data-id="${perfume.id}" data-name="${perfume.name}">
+                            Тапсырыс беру
+                        </button>
+                    </div>
+                `;
+                
+                perfumesGrid.appendChild(card);
+            });
+            
+            // Add event listeners to order buttons
+            document.querySelectorAll('.btn-order').forEach(button => {
+                button.addEventListener('click', function() {
+                    const perfumeId = this.getAttribute('data-id');
+                    const perfumeName = this.getAttribute('data-name');
+                    openOrderModal(perfumeName);
+                });
+            });
+        }
+
+        // Filter functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Get filter value
+                const filter = this.getAttribute('data-filter');
+                // Render perfumes with filter
+                renderPerfumes(filter);
+                
+                // Scroll to catalog on mobile
+                if (window.innerWidth < 768) {
+                    setTimeout(() => {
+                        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            });
+        });
+
+        // Open order modal
+        function openOrderModal(perfumeName) {
+            perfumeNameInput.value = perfumeName;
+            orderModal.style.display = 'flex';
+            body.classList.add('no-scroll');
+            
+            // Focus on first input
+            setTimeout(() => {
+                document.getElementById('customerName').focus();
+            }, 300);
+        }
+
+        // Close order modal
+        closeModal.addEventListener('click', function() {
+            orderModal.style.display = 'none';
+            body.classList.remove('no-scroll');
+        });
+
+        // Close modal when clicking outside
+        orderModal.addEventListener('click', function(event) {
+            if (event.target === orderModal) {
+                orderModal.style.display = 'none';
+                body.classList.remove('no-scroll');
+            }
+        });
+
+        // Handle form submission
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const perfumeName = perfumeNameInput.value;
+            const volume = document.getElementById('volume').value;
+            const customerName = document.getElementById('customerName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            
+            // Basic validation
+            if (!customerName || !phoneNumber) {
+                alert('Атыңызды және телефон нөміріңізді толтырыңыз!');
+                return;
+            }
+            
+            // Create WhatsApp message
+            const message = `Сәлем! Мен ароматқа тапсырыс бергім келеді:%0A%0AАромат: ${perfumeName}%0AКөлемі: ${volume}%0AАтым: ${customerName}%0AТелефон: ${phoneNumber}`;
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/87027264429?text=${message}`, '_blank');
+            
+            // Close modal and reset form
+            orderModal.style.display = 'none';
+            body.classList.remove('no-scroll');
+            orderForm.reset();
+            
+            // Show success message
+            setTimeout(() => {
+                alert('WhatsApp қолданбасы ашылады. Хабарламаңызды жіберіңіз!');
+            }, 300);
+        });
+
+        // View catalog button
+        viewCatalogBtn.addEventListener('click', function() {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            if (window.innerWidth < 768) {
+                // Add mobile menu if needed
+            }
+        }
+
+        // Detect touch device
+        function isTouchDevice() {
+            return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        }
+
+        // Add touch device class to body
+        if (isTouchDevice()) {
+            body.classList.add('touch-device');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPerfumes();
+            setupMobileMenu();
+            
+            // Add resize listener
+            window.addEventListener('resize', setupMobileMenu);
+            
+            // Add keyboard event for closing modal with ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && orderModal.style.display === 'flex') {
+                    orderModal.style.display = 'none';
+                    body.classList.remove('no-scroll');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
